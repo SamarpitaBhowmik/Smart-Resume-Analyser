@@ -10,9 +10,9 @@ const router = express.Router();
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
 
-// Gemini setup
+const MODEL_NAME = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+const model = genAI.getGenerativeModel({ model: MODEL_NAME });
 
 // AI-based resume parser
 async function parseResumeAI(fileBuffer) {
@@ -71,7 +71,10 @@ async function parseResumeAI(fileBuffer) {
   ]);
 
   // Safely extract text
-  const rawText = result.response.candidates[0].content.parts[0].text.trim();
+  const rawText = result.response?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+  if (!rawText) {
+    throw new Error("AI did not return any text content");
+  }
 
   // Clean up the text - remove markdown code blocks if present
   let cleanText = rawText

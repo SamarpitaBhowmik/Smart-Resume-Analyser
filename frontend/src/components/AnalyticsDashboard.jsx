@@ -27,7 +27,7 @@ function StatCard({ icon, label, value, note, accent }) {
   );
 }
 
-function InsightFeed({ title, bullets, type = "market" }) {
+function InsightFeed({ title, bullets }) {
   return (
     <div className="bg-dark-900 border border-white/10 rounded-2xl p-6">
       <div className="flex items-center space-x-2 mb-6">
@@ -258,7 +258,7 @@ export default function AnalyticsDashboard({ resumeId: propResumeId, embedded = 
                         <YAxis type="category" dataKey="skill" width={120} tick={{ fill: "#cbd5e1", fontSize: 11 }} axisLine={false} tickLine={false} />
                         <RechartsTooltip cursor={{ fill: "rgba(255,255,255,0.03)" }} contentStyle={TOOLTIP_STYLE} />
                         <Bar dataKey={isGlobal ? "demand" : "priorityScore"} radius={[0, 4, 4, 0]} onClick={(d) => handleSelectSkill(d?.skill)}>
-                          {(topSkills || []).map((item, index) => (
+                          {(topSkills || []).map((item) => (
                             <Cell key={item.skill} fill={item.skill === (isGlobal ? summary.spotlightSkill : summary.focusSkill) ? "#38bdf8" : "#1e293b"} cursor="pointer" />
                           ))}
                         </Bar>

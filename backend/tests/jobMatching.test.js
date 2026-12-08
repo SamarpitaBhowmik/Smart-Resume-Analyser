@@ -28,12 +28,14 @@ test("computeExperienceAlignment returns full score inside the required range", 
 
 test("buildHybridScore uses the weighted research formula", () => {
   const score = buildHybridScore({
-    skillCoverageScore: 80,
-    semanticSimilarityScore: 70,
-    experienceAlignmentScore: 60,
+    exactSkillCoverageScore: 80,
+    skillLevelFitScore: 70,
+    semanticSimilarityScore: 60,
+    experienceAlignmentScore: 50,
+    roleCooccurrenceFitScore: 40,
   });
 
-  assert.equal(score, 74);
+  assert.equal(score, 66);
 });
 
 test("computeTitleAlignment rewards target role family overlap", () => {

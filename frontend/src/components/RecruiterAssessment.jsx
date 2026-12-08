@@ -94,7 +94,7 @@ export default function RecruiterAssessment() {
     setShowResults(false);
 
     // Run parallel parsing and analysis for each resume
-    const assessmentPromises = resumes.map(async (resume, idx) => {
+    const assessmentPromises = resumes.map(async (resume) => {
       // If already analyzed successfully, we can skip (or re-run, here we re-run to make sure it matches current JD)
       setResumes((prev) =>
         prev.map((r) => (r.id === resume.id ? { ...r, status: "uploading", error: null } : r))

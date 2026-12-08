@@ -17,8 +17,20 @@ dotenv.config();
 
 const app = express();
 
+const allowedOrigins = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(",").map((origin) => origin.trim()).filter(Boolean)
+  : null;
+
 // Middleware
-app.use(cors());
+app.use(
+  cors(
+    allowedOrigins?.length
+      ? {
+          origin: allowedOrigins,
+        }
+      : undefined
+  )
+);
 app.use(express.json());
 
 // MongoDB connection
@@ -37,6 +49,14 @@ const connectDB = async () => {
 // Routes
 app.get("/", (req, res) => {
   res.send("Backend running...");
+});
+
+app.get(["/health", "/api/health"], (req, res) => {
+  res.json({
+    status: "ok",
+    dbReady: mongoose.connection.readyState === 1,
+    uptimeSeconds: Math.round(process.uptime()),
+  });
 });
 
 app.use("/api/resume", ResumeRoutes);

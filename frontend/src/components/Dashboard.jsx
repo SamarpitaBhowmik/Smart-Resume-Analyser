@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   AlertCircle,
@@ -97,13 +97,15 @@ export default function Dashboard() {
     { text: "Finalizing Intelligence Report...", progress: 90 }
   ];
 
+  const loadingPhaseCount = loadingPhases.length;
+
   useEffect(() => {
     if (!loading) return;
     const interval = setInterval(() => {
-      setLoadingPhase((prev) => (prev < loadingPhases.length - 1 ? prev + 1 : prev));
+      setLoadingPhase((prev) => (prev < loadingPhaseCount - 1 ? prev + 1 : prev));
     }, 2500);
     return () => clearInterval(interval);
-  }, [loading]);
+  }, [loading, loadingPhaseCount]);
 
   useEffect(() => {
     if (expandedSection && moduleContainerRef.current) {
@@ -158,7 +160,7 @@ export default function Dashboard() {
       let finalReport;
       try {
         finalReport = await getResearchReport(uploadResponse.id);
-      } catch (reportError) {
+      } catch {
         finalReport = buildLocalReportSnapshot({
           resumeId: uploadResponse.id,
           analysisResult: analysisResponse,

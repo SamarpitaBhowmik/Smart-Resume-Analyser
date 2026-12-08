@@ -31,7 +31,6 @@ export default function ResumeRecommendations({ resumeId, embedded = false, onTo
   const navigate = useNavigate();
   const fileRef = useRef(null);
   const [resumeFile, setResumeFile] = useState(null);
-  const [resumeExtract, setResumeExtract] = useState(null);
 
   const initialRecommendations = useMemo(() => {
     if (embedded && resumeId) {
@@ -60,7 +59,9 @@ export default function ResumeRecommendations({ resumeId, embedded = false, onTo
       try {
         const cached = sessionStorage.getItem(`${RECOMMENDATIONS_CACHE_PREFIX}${resumeId}`);
         if (cached) cachedData = JSON.parse(cached);
-      } catch (e) {}
+      } catch {
+        // Ignore sessionStorage read errors
+      }
 
       if (cachedData && cachedData.length > 0) {
         setRecommendations(cachedData);
@@ -88,7 +89,9 @@ export default function ResumeRecommendations({ resumeId, embedded = false, onTo
               setActiveCluster(firstCluster);
               try {
                 sessionStorage.setItem(`${RECOMMENDATIONS_CACHE_PREFIX}${resumeId}`, JSON.stringify(jobs));
-              } catch (e) {}
+              } catch {
+                // Ignore sessionStorage write errors
+              }
             }
           }
         } catch (loadError) {
@@ -114,7 +117,6 @@ export default function ResumeRecommendations({ resumeId, embedded = false, onTo
       return;
     }
     setResumeFile(file);
-    setResumeExtract(null);
     setRecommendations([]);
     setError(null);
     setActiveCluster(null);
@@ -122,7 +124,6 @@ export default function ResumeRecommendations({ resumeId, embedded = false, onTo
 
   const handleRemove = () => {
     setResumeFile(null);
-    setResumeExtract(null);
     setRecommendations([]);
     setError(null);
     setActiveCluster(null);
@@ -139,7 +140,6 @@ export default function ResumeRecommendations({ resumeId, embedded = false, onTo
       setLoading(true);
       setError(null);
       const uploadResponse = await uploadResume(resumeFile);
-      setResumeExtract(uploadResponse.extracted || null);
 
       const suggestions = await getJobSuggestions(uploadResponse.id, 15);
       const jobs = suggestions.jobs || [];

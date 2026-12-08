@@ -202,7 +202,9 @@ export default function ResearchReport({ resumeId: propResumeId, embedded = fals
       try {
         const cached = sessionStorage.getItem(`${REPORT_CACHE_PREFIX}${resumeId}`);
         if (cached) initialData = JSON.parse(cached);
-      } catch (e) {}
+      } catch {
+        // Ignore sessionStorage read errors
+      }
     }
 
     if (initialData) {
@@ -230,7 +232,9 @@ export default function ResearchReport({ resumeId: propResumeId, embedded = fals
           setReport(data);
           try {
             sessionStorage.setItem(`${REPORT_CACHE_PREFIX}${resumeId}`, JSON.stringify(data));
-          } catch (e) {}
+          } catch {
+            // Ignore sessionStorage write errors
+          }
         }
       } catch (loadError) {
         if (mounted) setError(loadError.message);

@@ -762,7 +762,11 @@ export async function prepareResearchDataset({ force = false } = {}) {
     readCsvRows(RAW_COURSES_DATASET_PATH),
   ]);
   const preparedDataset = transformRows(rawJobRows, rawCourseRows);
-  writeProcessedArtifacts(preparedDataset);
+  try {
+    writeProcessedArtifacts(preparedDataset);
+  } catch (error) {
+    console.warn("Could not write processed dataset artifacts to disk:", error.message);
+  }
   cachedPreparedDataset = preparedDataset;
   return preparedDataset;
 }
